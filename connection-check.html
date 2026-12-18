@@ -5,7 +5,7 @@
 <h1>Connection check</h1><p>Tests native browser WebSocket only. No room code needed.</p>
 <button id="run">Test connection</button><pre id="result" aria-live="polite">Ready</pre>
 <script>
-const endpoint = "wss://43.163.106.202/room";
+const endpoint = "wss://haven-online-production.up.railway.app/room";
 const button = document.getElementById('run'), output = document.getElementById('result');
 button.onclick = () => {
   button.disabled = true;
