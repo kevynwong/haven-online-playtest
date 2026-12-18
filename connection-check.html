@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haven Online connection check</title>
+<style>body{font:18px system-ui;max-width:38rem;margin:3rem auto;padding:1rem}button{font:inherit;padding:.8rem}pre{white-space:pre-wrap}</style>
+<h1>Connection check</h1><p>Tests native browser WebSocket only. No room code needed.</p>
+<button id="run">Test connection</button><pre id="result" aria-live="polite">Ready</pre>
+<script>
+const endpoint = "wss://43.163.106.202/room";
+const button = document.getElementById('run'), output = document.getElementById('result');
+button.onclick = () => {
+  button.disabled = true;
+  output.textContent = 'Connecting...';
+  const start = performance.now();
+  let socket, timer, done = false;
+  function finish(status) {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    output.textContent = status + ' | ' + Math.round(performance.now()-start) + ' ms';
+    if (socket) { try { socket.close(); } catch (_) {} }
+    button.disabled = false;
+  }
+  try {
+    socket = new WebSocket(endpoint);
+    timer = setTimeout(() => finish('TIMEOUT'), 12000);
+    socket.onopen = () => finish('OPEN');
+    socket.onerror = () => finish('ERROR');
+    socket.onclose = e => finish('CLOSED ' + e.code);
+  } catch(e) { finish('ERROR ' + e.name); }
+};
+</script></html>
